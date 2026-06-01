@@ -1,0 +1,92 @@
+<div class="order-form-container">
+  <header class="section-heading">
+    <div>
+      <p class="eyebrow">Pemesanan</p>
+      <h2>Order Bahan Ajar</h2>
+      <p class="muted">
+        Pilih bahan ajar dan tentukan jumlah, sistem otomatis menghitung total.
+      </p>
+    </div>
+    <div class="metrics">
+      <div class="metric-card">
+        <span>Total Pesanan</span>
+        <strong>{{ recentOrders.length }}</strong>
+      </div>
+      <div class="metric-card success">
+        <span>Qty Terpesan</span>
+        <strong>{{ totalQtyDipesan }}</strong>
+      </div>
+    </div>
+  </header>
+
+  <form class="order-form" @submit.prevent="submitOrder">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Pilih Bahan Ajar</label>
+        <select v-model="selectedKode" required>
+          <option value="">-- Pilih Kode --</option>
+          <option
+            v-for="item in stokList"
+            :key="item.kode"
+            :value="item.kode">
+            {{ item.kode }} - {{ item.judul }}
+          </option>
+        </select>
+        <small v-if="selectedItem">
+          Kategori {{ selectedItem.kategori }} · Stok tersedia:
+          {{ selectedItem.qty | qty }}
+        </small>
+      </div>
+      <div class="form-group">
+        <label>Jumlah Pesanan</label>
+        <input
+          v-model.number="orderQty"
+          type="number"
+          min="1"
+          :max="maxQty"
+          :disabled="!selectedItem || maxQty === 0"
+          required />
+        <small v-if="selectedItem">
+          <span v-if="maxQty > 0">Maksimal {{ maxQty }} buah</span>
+          <span class="text-danger" v-else>Stok habis</span>
+        </small>
+      </div>
+      <div class="form-group">
+        <label>Catatan</label>
+        <textarea
+          v-model.trim="catatan"
+          rows="3"
+          placeholder="Misal: prioritas kirim ke UPBJJ tertentu"></textarea>
+      </div>
+    </div>
+    <div class="order-summary">
+      <div>
+        <p>Total Harga</p>
+        <h3>{{ totalHarga | rupiah }}</h3>
+      </div>
+      <div class="summary-actions">
+        <button type="button" class="btn btn-secondary" @click="resetForm">
+          Reset
+        </button>
+        <button type="submit" class="btn btn-primary" :disabled="!canSubmit">
+          Proses Pesanan
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <section class="recent-orders" v-if="recentOrders.length">
+    <h3>Riwayat Pesanan Terbaru</h3>
+    <div class="order-card" v-for="order in recentOrders" :key="order.id">
+      <div>
+        <strong>{{ order.judul }}</strong>
+        <p>{{ order.qty }} buah · {{ order.nomor }}</p>
+      </div>
+      <div class="order-meta">
+        <span>{{ order.total | rupiah }}</span>
+        <small>{{ order.waktu }}</small>
+      </div>
+    </div>
+  </section>
+</div>
+

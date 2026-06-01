@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tugas 3 PEMBERWEB - KHOERUNNISA</title>
+    <!-- Include Font Awesome untuk ikon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <!-- Include Google Fonts untuk typography modern -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet" />
+    <!-- Include SweetAlert untuk alert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Include Vue.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+    <!-- Include CSS global -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header Modern dengan Gradient -->
+      <header class="app-header">
+        <span class="header-accent-left header-accent"></span>
+        <span class="header-accent-right header-accent"></span>
+        <div class="header-content">
+          <img
+            src="assets/img/logo_ut.png"
+            alt="Logo Universitas Terbuka"
+            class="header-logo" />
+          <h1>Aplikasi Pemesanan Bahan Ajar Universitas Terbuka</h1>
+          <p>
+            Sistem digital untuk pemesanan dan distribusi bahan ajar Universitas
+            Terbuka
+          </p>
+        </div>
+      </header>
+
+      <!-- Navigasi Tab Modern dengan Card -->
+      <nav class="tab-navigation">
+        <div class="tab-container">
+          <button
+            @click="currentTab = 'stok'"
+            :class="{ active: currentTab === 'stok' }"
+            class="tab-card">
+            <i class="fas fa-boxes fa-2x"></i>
+            <span>Stok Bahan Ajar</span>
+          </button>
+          <button
+            @click="currentTab = 'tracking'"
+            :class="{ active: currentTab === 'tracking' }"
+            class="tab-card">
+            <i class="fas fa-truck fa-2x"></i>
+            <span>Tracking Delivery Order</span>
+          </button>
+          <button
+            @click="currentTab = 'order'"
+            :class="{ active: currentTab === 'order' }"
+            class="tab-card">
+            <i class="fas fa-shopping-cart fa-2x"></i>
+            <span>Pemesanan Bahan Ajar</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Main Content dengan Card Layout - Hanya Muncul Jika Ada Konten -->
+      <main class="main-content" v-if="currentTab">
+        <transition name="fade" mode="out-in">
+          <!-- Komponen Stok Bahan Ajar -->
+          <stock-table v-if="currentTab === 'stok'" key="stok"></stock-table>
+
+          <!-- Komponen Tracking DO -->
+          <do-tracking
+            v-if="currentTab === 'tracking'"
+            key="tracking"></do-tracking>
+
+          <!-- Komponen Order Form -->
+          <order-form v-if="currentTab === 'order'" key="order"></order-form>
+        </transition>
+      </main>
+
+      <!-- Footer Modern -->
+      <footer class="app-footer">
+        <div class="footer-content" id="dynamic-footer">
+          <p></p>
+          <div class="social-icons">
+            <a href="https://github.com/KhoerunnisaAmaliya" target="_blank">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.instagram.com/anjani.k.a?igsh=enM1ZHEyOGg5dGxw" target="_blank">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Script to dynamically set footer text using JavaScript (ASCII) -->
+      <script>
+        const p = document.querySelector("#dynamic-footer p");
+        p.innerHTML =
+          String.fromCharCode(
+            0xa9,
+            0x20,
+            0x32,
+            0x30,
+            0x32,
+            0x36,
+            0x20,
+            0x2d,
+            0x20,
+            0x43,
+            0x72,
+            0x65,
+            0x61,
+            0x74,
+            0x65,
+            0x64,
+            0x20,
+            0x62,
+            0x79,
+            0x20
+          ) +
+          '<strong><a href= "https://github.com/KhoerunnisaAmaliya" target="_blank">Khoerunnisa Amaliya Anjani</a></strong>';
+      </script>
+    </div>
+
+    <!-- Include Services dan Komponen JS -->
+    <script src="js/services/api.js"></script>
+    <script src="js/template-loader.js"></script>
+    <script src="js/components/status-badge.js"></script>
+    <script src="js/components/app-modal.js"></script>
+    <script src="js/components/stock-table.js"></script>
+    <script src="js/components/do-tracking.js"></script>
+    <script src="js/components/order-form.js"></script>
+    <!-- Include App.js Terakhir untuk Inisialisasi Root -->
+    <script src="js/app.js"></script>
+  </body>
+</html>
